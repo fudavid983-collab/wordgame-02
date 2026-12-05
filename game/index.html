@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>偏旁拾字</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./game.js"></script>
+</head>
+<body>
+<main>
+<header class="top"><span class="mark" aria-hidden="true">拾</span><strong>偏旁拾字</strong><span class="genre">中文词根接龙</span></header>
+<section id="start" class="layout">
+  <div class="seed"><span class="label">词根示例</span><div class="glyph" data-radical="氵" aria-hidden="true">氵</div><div class="samples"><span>河流</span><span>洗衣</span><span>汪洋大海</span></div></div>
+  <div class="panel">
+    <p class="label">玩法说明</p>
+    <h1>一笔偏旁，<br>能想出几个词？</h1>
+    <p class="intro">90 秒内输入尽可能多的中文词。<br>词里至少一个字带有本局词根。</p>
+    <ul class="rules">
+      <li><b>长词、稀有词</b><span>分数更高</span></li>
+      <li><b>连续答对</b><span>每连一词多加 2 分</span></li>
+      <li><b>错词、重复词</b><span>扣 3 秒，连击清零</span></li>
+    </ul>
+    <button id="begin">开始拾字 <span>↗</span></button>
+  </div>
+</section>
+<section id="play" class="layout" hidden>
+  <div class="seed"><span class="label">本局词根</span><div class="glyph" id="root"></div><p class="rootHint">至少一个字带这个偏旁</p></div>
+  <div class="panel playPanel">
+    <div class="stats">
+      <div><span>剩余时间</span><strong><span id="time">90</span><small> 秒</small></strong></div>
+      <div><span>分数</span><strong id="score">0</strong></div>
+      <div><span>连击</span><strong id="streak">0</strong></div>
+    </div>
+    <progress id="clock" max="90" value="90" aria-label="剩余秒数"></progress>
+    <form id="guess">
+      <label for="word">输入一个中文词</label>
+      <div class="entry"><input id="word" type="text" autocomplete="off" spellcheck="false" maxlength="16" placeholder="词里要有本局偏旁"><button type="submit">确认 ↵</button></div>
+      <p class="hint">用中文输入法选字，再按回车或点确认。</p>
+    </form>
+    <p id="feedback" class="feedback" role="status">每词只能得分一次。</p>
+    <div class="found"><h2>已拾到的词 <span id="count">0</span></h2><ol id="words" aria-label="已拾到的词"></ol></div>
+  </div>
+</section>
+<section id="end" class="layout" hidden>
+  <div class="seed"><span class="label">本局总分</span><div class="glyph finalScore" id="total"></div><p id="summary" class="rootHint"></p></div>
+  <div class="panel endPanel">
+    <p class="label">本局结束</p>
+    <h1>时间到</h1>
+    <div class="best"><span>最佳词</span><strong id="best"></strong><span id="bestPoints"></span></div>
+    <button id="again">再来一局 <span>↗</span></button>
+  </div>
+</section>
+</main>
+</body>
+</html>
